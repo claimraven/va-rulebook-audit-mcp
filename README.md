@@ -1,10 +1,12 @@
 # Claim Raven VA Rulebook Audit MCP
 
+[![Claim Raven VA Rulebook Audit MCP on Glama](https://glama.ai/mcp/servers/claimraven/va-rulebook-audit-mcp/badges/score.svg)](https://glama.ai/mcp/servers/claimraven/va-rulebook-audit-mcp)
+
 Four read-only tools for the [VA Rulebook Audit](https://claimraven.com/va-rulebook-audit), [VA Claims Backlog Tracker](https://claimraven.com/va-claims-backlog) and [VA Open Data Catalog](https://claimraven.com/va-open-data). The server runs locally over stdio with Node.js 22 or later and reads public JSON from `https://claimraven.com`. It requires no account or credentials.
 
 ## Install
 
-After version 1.0.0 is published to npm, add this to a client that supports stdio MCP servers.
+Add this to a client that supports stdio MCP servers.
 
 ```json
 {
