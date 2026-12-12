@@ -10,27 +10,6 @@ export class PublicFeedError extends Error {}
 export const auditCategories = ["statute_override", "court_or_rulemaking", "manual_reference", "drafting_error"] as const;
 export const auditSources = ["cfr", "usc", "m21"] as const;
 
-const finding = z.object({
-  id: z.string(),
-  canonicalId: z.string(),
-  category: z.enum(auditCategories),
-  sourceFamily: z.enum(auditSources),
-  anchor: z.string().nullable(),
-  citation: z.string(),
-  title: z.string(),
-  printedExcerpt: z.string(),
-  issueSummary: z.string(),
-  whatControls: z.string(),
-  claimRavenPath: z.string().nullable(),
-  controllingClaimRavenPath: z.string().nullable(),
-  officialUrl: z.string().url(),
-  verifiedAt: z.string(),
-  discoverySource: z.string(),
-  claimRavenUrl: z.string().url().nullable(),
-  controllingClaimRavenUrl: z.string().url().nullable(),
-  auditAnchorUrl: z.string().url(),
-});
-
 const workload = z.object({
   backlogPercent: z.number(),
   avgDaysPending: z.number().nullable(),
@@ -46,7 +25,8 @@ const feedSchemas = {
   "/va-rulebook-audit.json": z.object({
     verifiedAt: z.string(),
     attribution: z.string(),
-    entries: z.array(finding),
+    totalEntries: z.number().int().nonnegative(),
+    countsByCategory: z.record(z.enum(auditCategories), z.number().int().nonnegative()),
   }),
   "/va-claims-backlog.json": z.object({
     dataAsOf: z.string(),
