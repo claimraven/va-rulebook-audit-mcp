@@ -6,7 +6,11 @@ Four read-only tools for the [VA Rulebook Audit](https://claimraven.com/va-ruleb
 
 ## Upgrading from 1.x
 
-Version 2 uses audit totals and reading links. The two audit tools no longer return `findings`. Open `readingUrl` to check a specific rule. The backlog and catalog tools keep their existing formats.
+If your MCP client uses `npx`, replace `@claimraven/va-rulebook-audit-mcp@1.0.0` with `@claimraven/va-rulebook-audit-mcp@latest` in its settings. Save the change and restart the server or your AI app. If you installed from the MCP Registry, select version 2.0.0 in your client and restart.
+
+Try searching the Rulebook Audit for `cfr:38:3.317`. Open the returned `readingUrl` to check the rule. Version 1 expects a feed that is no longer available and reports “The public feed has an unexpected format.”
+
+If you use an automation, replace any step that reads `findings` with one that uses `readingUrl`. Search also returns category totals. The backlog and catalog tools keep their existing formats.
 
 ## Install
 
@@ -17,22 +21,24 @@ Add this to a client that supports stdio MCP servers.
   "mcpServers": {
     "va-rulebook-audit": {
       "command": "npx",
-      "args": ["-y", "@claimraven/va-rulebook-audit-mcp@2.0.0"]
+      "args": ["-y", "@claimraven/va-rulebook-audit-mcp@latest"]
     }
   }
 }
 ```
 
+The `@latest` tag asks npm for the latest release at startup, including future major versions. To review each upgrade first, use `@claimraven/va-rulebook-audit-mcp@2.0.0` instead.
+
 To run from source, run `npm ci` and `npm run build` from this package directory. Configure the client to run `node` with the absolute path to `dist/cli.js`.
 
-For Docker, run `docker build -t va-rulebook-audit-mcp .`. Configure the client to run `docker run --rm -i va-rulebook-audit-mcp`.
+For Docker, rebuild from the updated source with `docker build -t va-rulebook-audit-mcp .`. Configure the client to run `docker run --rm -i va-rulebook-audit-mcp`.
 
 ## Tools
 
 | Tool | Example arguments | Result |
 | --- | --- | --- |
 | `search_va_rulebook_audit` | `{"category":"statute_override","source":"cfr","query":"Gulf War"}` | Category totals, verification date and a filtered reading link. Totals precede source and text filters. |
-| `get_va_rulebook_finding` | `{"canonicalId":"cfr:38:3.317"}` | A reading link for that rule. Pass `{"id":"cfr-3-317-sunset-and-degree"}` for a single finding by its entry ID. |
+| `get_va_rulebook_finding` | `{"canonicalId":"cfr:38:3.317"}` | A reading link for that rule. Pass `{"id":"cfr-3-317-sunset-and-degree"}` to link to a finding by its entry ID. Open the link to confirm the match. |
 | `get_va_claims_backlog` | `{"state":"AZ","regionalOfficeQuery":"Phoenix"}` | National pending, backlog, processing time and accuracy figures, plus selected state and office rows and download links. |
 | `list_va_open_datasets` | `{"query":"backlog"}` | Matching catalog entries and the HTML, CSV or JSON links available for each. |
 
