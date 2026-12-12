@@ -1,6 +1,6 @@
 {
   "name": "@claimraven/va-rulebook-audit-mcp",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "mcpName": "com.claimraven/va-rulebook-audit",
   "description": "MCP tools for Claim Raven's public VA rulebook audit, claims backlog and dataset catalog.",
   "type": "module",
@@ -19,6 +19,7 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test test/*.test.mjs",
     "prepack": "npm run build"
   },
   "dependencies": {
